@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <title>Badhusha Parakkallil — Academic Researcher, Historian &amp; UI/UX Designer</title>
+  <meta
+    name="description"
+    content="Official academic and creative portfolio of Badhusha Parakkallil (Ibrahim Badhusha) — Research Scholar, publications in Islamic historiography and Hadith studies, academic achievements, and UI/web design."
+  />
+  <meta
+    name="keywords"
+    content="Badhusha Parakkallil, Ibrahim Badhusha, Islamic Historiography, Hadith Studies, Kerala Islamic History, IIUM, UI/UX Design, Academic Portfolio"
+  />
+  <meta name="author" content="Badhusha Parakkallil" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Badhusha Parakkallil — Academic &amp; Creative Portfolio" />
+  <meta
+    property="og:description"
+    content="Scholarly research in Islamic history, Hadith epigraphy, and intellectual transmission alongside contemporary editorial and UI design."
+  />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Fonts: Editorial Serif (Instrument Serif, Cormorant Garamond, Playfair Display) & Modern Sans (Satoshi, Manrope, DM Sans, Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Lightweight External Libraries: Lucide Icons, Lenis, GSAP & ScrollTrigger -->
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Main Application Script -->
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Subtle Ambient Grain & Desktop Cursor Glow -->
+  <div class="ambient-grain" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a href="#top" class="brand-mark" aria-label="Badhusha Parakkallil Home">
+        <span class="brand-mark__serif">Badhusha</span>
+        <span class="brand-mark__sans">Parakkallil</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#publications" class="nav-link">Publications</a></li>
+          <li><a href="#awards" class="nav-link">Awards</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#research-interests" class="nav-link">Research</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle dark and light theme"
+          aria-pressed="true"
+        >
+          <i data-lucide="moon" class="icon-moon" aria-hidden="true"></i>
+          <i data-lucide="sun" class="icon-sun" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-drawer__inner">
+      <div class="mobile-drawer__top">
+        <span class="brand-mark__serif">Index</span>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#about" class="mobile-nav-link">01. About Me</a></li>
+        <li><a href="#education" class="mobile-nav-link">02. Education</a></li>
+        <li><a href="#affiliations" class="mobile-nav-link">03. Academic Affiliations</a></li>
+        <li><a href="#publications" class="mobile-nav-link">04. Publications &amp; Research</a></li>
+        <li><a href="#awards" class="mobile-nav-link">05. Achievements &amp; Awards</a></li>
+        <li><a href="#experience" class="mobile-nav-link">06. Experience</a></li>
+        <li><a href="#research-interests" class="mobile-nav-link">07. Research Interests</a></li>
+        <li><a href="#activities" class="mobile-nav-link">08. Conferences &amp; Projects</a></li>
+        <li><a href="#contact" class="mobile-nav-link">09. Contact</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- 01. HERO / HOMEPAGE -->
+    <section class="hero section" id="top" aria-labelledby="heroHeading">
+      <div class="hero__backdrop" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow hero-stagger">
+            <span class="eyebrow__num">01</span>
+            <span>Research Scholar · International Islamic University Malaysia</span>
+          </p>
+
+          <h1 id="heroHeading" class="hero__title hero-stagger">
+            <span>Badhusha</span>
+            <em class="hero__italic">Parakkallil</em>
+          </h1>
+
+          <p class="hero__identity hero-stagger">
+            Academic Researcher in Islamic Historiography &amp; Hadith Studies ·
+            <span class="serif-accent">Editorialist &amp; UI/Web Designer</span>
+          </p>
+
+          <p class="hero__intro hero-stagger">
+            Exploring historical knowledge networks between Arabia and Kerala, mosque epigraphy in
+            Kozhikode and Ponnani, and modern madrasa historiography—paired with disciplined editorial
+            and user-interface design.
+          </p>
+
+          <blockquote class="hero__statement hero-stagger">
+            “Bridging textual traditions, historical inquiry, and contemporary digital craft with
+            clarity, rigor, and restraint.”
+          </blockquote>
+
+          <div class="hero__actions hero-stagger">
+            <a href="#publications" class="btn btn--primary magnetic-btn" id="explorePublicationsBtn">
+              <span>Explore Publications</span>
+              <i data-lucide="arrow-down-right" class="btn__icon" aria-hidden="true"></i>
+            </a>
+
+            <a
+              href="documents/Ibrahim%20Badhusha%20%20(1).pdf"
+              download
+              class="btn btn--outline magnetic-btn"
+              id="downloadCvHeroBtn"
+            >
+              <i data-lucide="download" class="btn__icon-left" aria-hidden="true"></i>
+              <span>Download CV</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Creative Replacement: Animated Scholarly & Design Specimen Folio -->
+        <aside class="hero__specimen hero-stagger" aria-label="Animated Research & Design Specimen">
+          <div class="specimen-card" id="heroSpecimenCard">
+            <div class="specimen-card__top">
+              <span class="specimen-card__tag" id="specimenIndex">FOLIO 01 / 04</span>
+              <span class="specimen-card__pulse" aria-hidden="true"></span>
+            </div>
+
+            <div class="specimen-orb" aria-hidden="true">
+              <div class="specimen-orb__ring specimen-orb__ring--outer"></div>
+              <div class="specimen-orb__ring specimen-orb__ring--inner"></div>
+              <span class="specimen-orb__glyph" id="specimenGlyph">تاريخ</span>
+            </div>
+
+            <div class="specimen-card__body" id="specimenBody">
+              <p class="specimen-card__domain" id="specimenDomain">Historiography &amp; Networks</p>
+              <h2 class="specimen-card__title" id="specimenTitle">
+                Global Networks in <em class="serif-italic">Islamic History</em>
+              </h2>
+              <p class="specimen-card__note" id="specimenNote">
+                Network analysis approaches in contemporary Islamic historiography (Arba: Jurnal Studi Keislaman, 2026).
+              </p>
+            </div>
+
+            <div class="specimen-card__footer">
+              <div class="specimen-dots" id="specimenDots" role="tablist" aria-label="Specimen slides">
+                <button type="button" class="specimen-dot is-active" data-specimen-index="0" aria-label="Slide 1"></button>
+                <button type="button" class="specimen-dot" data-specimen-index="1" aria-label="Slide 2"></button>
+                <button type="button" class="specimen-dot" data-specimen-index="2" aria-label="Slide 3"></button>
+                <button type="button" class="specimen-dot" data-specimen-index="3" aria-label="Slide 4"></button>
+              </div>
+              <span class="specimen-card__caption">Quadrilingual · IIUM · SNGOU · SFADC</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02. ABOUT ME -->
+    <section class="section about" id="about" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">02 / BIOGRAPHY</span>
+          <h2 id="aboutHeading" class="section-title reveal-text">
+            About <em class="serif-italic">Me</em>
+          </h2>
+        </div>
+
+        <div class="editorial-split">
+          <div class="editorial-split__lead">
+            <p class="lead-quote reveal-text">
+              An academic journey shaped by classical textual study, historical research, and
+              <span class="serif-italic">contemporary digital craft.</span>
+            </p>
+            <div class="meta-pills">
+              <span class="meta-pill">Malayalam (Native)</span>
+              <span class="meta-pill">English (Fluent)</span>
+              <span class="meta-pill">Arabic (Fluent)</span>
+              <span class="meta-pill">Urdu (Fluent)</span>
+            </div>
+          </div>
+
+          <div class="editorial-split__body">
+            <p class="reveal-text">
+              I am Badhusha Parakkallil (listed on my CV as Ibrahim Badhusha), an academic
+              researcher and student pursuing undergraduate studies in Quran and Sunnah at SFADC
+              Odamala, History at Sree Narayana Guru Open University, and Islamic Revealed Knowledge
+              and Human Sciences as an exchange student at the International Islamic University
+              Malaysia.
+            </p>
+            <p class="reveal-text">
+              My scholarly work centers on Islamic historiography, network analysis in historical
+              study, early transregional connections between Arabia and Kerala, mosque Hadith
+              epigraphy in Kozhikode and Ponnani, and the educational legacy of Chalilakath
+              Kunjahammed Haji. Alongside research and editorial work as Sub Editor for
+              <em>Al Isnad Journal of Hadith Studies</em>, I practice UI and web design using Figma,
+              Adobe Photoshop, and foundational HTML.
+            </p>
+            <p class="reveal-text">
+              Looking ahead, I aim to deepen international scholarly collaboration across Islamic
+              studies and history while creating thoughtful, accessible digital interfaces that serve
+              research, learning, and public communication.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- 03. EDUCATION -->
+    <section class="section education" id="education" aria-labelledby="educationHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">03 / ACADEMIC PATHWAY</span>
+          <h2 id="educationHeading" class="section-title reveal-text">
+            Educational <em class="serif-italic">Background</em>
+          </h2>
+        </div>
+
+        <div class="timeline" id="educationTimeline" role="list">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- 04. ACADEMIC AFFILIATIONS -->
+    <section class="section affiliations" id="affiliations" aria-labelledby="affiliationsHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">04 / INSTITUTIONAL CONTEXT</span>
+          <h2 id="affiliationsHeading" class="section-title reveal-text">
+            Academic <em class="serif-italic">Affiliations</em>
+          </h2>
+        </div>
+
+        <p class="section-intro">
+          Distinguishing universities attended, exchange study, academic and student bodies, and
+          editorial, teaching, or commercial roles recorded on the CV.
+        </p>
+
+        <div class="affiliations-grid" id="affiliationsGrid">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- 05. PUBLICATIONS & RESEARCH (PRIMARY ARCHIVE) -->
+    <section
+      class="section publications archive-band"
+      id="publications"
+      aria-labelledby="publicationsHeading"
+    >
+      <div class="container">
+        <div class="section-header section-header--featured">
+          <div>
+            <span class="section-index section-index--bronze">05 / PRIMARY RESEARCH ARCHIVE</span>
+            <h2 id="publicationsHeading" class="section-title reveal-text">
+              Publications &amp; <em class="serif-italic">Research</em>
+            </h2>
+          </div>
+          <p class="archive-summary" id="publicationCountSummary">
+            Showing verified CV entries
+          </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="archive-controls" role="region" aria-label="Publication Filters">
+          <div class="filter-group">
+            <span class="filter-group__label">Category</span>
+            <div class="filter-pills" id="categoryFilters" role="group" aria-label="Filter by publication category">
+              <button type="button" class="filter-pill is-active" data-filter-category="all">All</button>
+              <button type="button" class="filter-pill" data-filter-category="Published Journal Article">
+                Published Journal Articles
+              </button>
+              <button type="button" class="filter-pill" data-filter-category="Conference Paper">
+                Conference Papers
+              </button>
+              <button type="button" class="filter-pill" data-filter-category="Book Chapter">
+                Book Chapters
+              </button>
+              <button type="button" class="filter-pill" data-filter-category="Manuscript Under Review">
+                Manuscripts Under Review
+              </button>
+              <button type="button" class="filter-pill" data-filter-category="Ongoing Research">
+                Ongoing Research
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-group__label">Year</span>
+            <div class="filter-pills" id="yearFilters" role="group" aria-label="Filter by year">
+              <!-- Populated dynamically via script.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Publications List -->
+        <div class="publications-list" id="publicationsList" aria-live="polite">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- 06. ACADEMIC ACHIEVEMENTS & AWARDS -->
+    <section class="section awards" id="awards" aria-labelledby="awardsHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index section-index--bronze">06 / DISTINCTIONS &amp; CERTIFICATIONS</span>
+          <h2 id="awardsHeading" class="section-title reveal-text">
+            Academic Achievements <em class="serif-italic">&amp; Awards</em>
+          </h2>
+        </div>
+
+        <div class="awards-list" id="awardsList">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- 07. PROFESSIONAL & TEACHING EXPERIENCE -->
+    <section class="section experience" id="experience" aria-labelledby="experienceHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">07 / ROLES &amp; PRACTICE</span>
+          <h2 id="experienceHeading" class="section-title reveal-text">
+            Professional &amp; Teaching <em class="serif-italic">Experience</em>
+          </h2>
+        </div>
+
+        <div class="experience-columns" id="experienceColumns">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- 08. RESEARCH INTERESTS -->
+    <section
+      class="section research-interests"
+      id="research-interests"
+      aria-labelledby="researchInterestsHeading"
+    >
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">08 / INQUIRY DOMAINS</span>
+          <h2 id="researchInterestsHeading" class="section-title reveal-text">
+            Research <em class="serif-italic">Interests</em>
+          </h2>
+        </div>
+
+        <div class="interests-layout">
+          <div class="interests-tabs" id="interestsTabs" role="tablist" aria-label="Research Interest Areas">
+            <!-- Populated dynamically via script.js -->
+          </div>
+          <div class="interests-panel" id="interestsPanel" role="tabpanel">
+            <!-- Populated dynamically via script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- 09. CONFERENCES, PROJECTS & ACTIVITIES -->
+    <section class="section activities" id="activities" aria-labelledby="activitiesHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">09 / FORUMS, LEADERSHIP &amp; DESIGN</span>
+          <h2 id="activitiesHeading" class="section-title reveal-text">
+            Conferences, Projects <em class="serif-italic">&amp; Activities</em>
+          </h2>
+        </div>
+
+        <div class="activities-grid" id="activitiesGrid">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- 10. CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">10 / CORRESPONDENCE</span>
+          <h2 id="contactHeading" class="section-title reveal-text">
+            Get in <em class="serif-italic">Touch</em>
+          </h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span class="contact-card__label">Direct Email</span>
+            <a href="mailto:badhushaparakkallil@gmail.com" class="contact-card__value">
+              badhushaparakkallil@gmail.com
+            </a>
+            <p class="contact-card__note">For academic inquiries, editorial work, and collaboration.</p>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-card__label">Telephone</span>
+            <a href="tel:+917025908513" class="contact-card__value">+91 7025908513</a>
+            <p class="contact-card__note">Listed on curriculum vitae.</p>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-card__label">Address</span>
+            <address class="contact-card__value contact-card__address">
+              Parakkallil (H), Kunnumpuram<br />
+              Nattukal (PO), Palakkad (D)<br />
+              Kerala, India
+            </address>
+            <p class="contact-card__note">Permanent residential address on CV.</p>
+          </div>
+        </div>
+
+        <div class="contact-actions">
+          <div class="social-links" id="socialLinks" aria-label="Academic and Social Profiles">
+            <!-- Populated dynamically via script.js -->
+          </div>
+
+          <a href="documents/Ibrahim%20Badhusha%20%20(1).pdf" download class="btn btn--primary magnetic-btn">
+            <i data-lucide="file-down" class="btn__icon-left" aria-hidden="true"></i>
+            <span>Download Full CV</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand-mark__serif">Badhusha Parakkallil</span>
+        <p class="footer__declaration">
+          “I hereby declare that the information provided above is true and correct to the best of my
+          knowledge and belief.” — CV Declaration
+        </p>
+      </div>
+      <div class="footer__meta">
+        <span>© <span id="currentYear">2026</span> Badhusha Parakkallil. All rights reserved.</span>
+        <a href="#top" class="back-to-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
